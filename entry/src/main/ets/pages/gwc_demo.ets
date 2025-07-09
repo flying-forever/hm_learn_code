@@ -9,18 +9,32 @@ const DEEP_GRAY: string = '#bebebe'
 @Entry
 @Component
 export default struct Main {
-  @State
-  list: CartGood[] = goodList
+  @State list: CartGood[] = goodList
+  @State count: number = 0
+  @State price: number = 0
 
   build() {
     Column() {
       // 标题
-      TitleCom()
+      TitleCom({count: this.list.length})
       // 内容
-      ContentCom()
-
+      ContentCom({datas: this.list, price: this.price})
       // 支付
-      PayCom()
+      PayCom({price: this.price, count: this.count, compute: (names: string[]) =>{
+        let price: number = 0
+        let count: number = 0
+        let checklist: CartGood[] = this.list.filter((value: CartGood)=>{
+          return names.includes(value.id)
+        })
+        for (let i=0; i<checklist.length; i++) {
+          let a = checklist[i]
+          let g = a.good
+          count += a.count
+          price += g.jdPrice * a.count
+        }
+        this.count = count
+        this.price = price
+      }})
     }
     .height('100%')
     .backgroundColor(LIGHT_GRAY)
@@ -30,21 +44,43 @@ export default struct Main {
 // 内容区域
 @Component
 struct ContentCom {
+  @Link datas: CartGood[]
+  @Prop price: number
+
+  @Builder deleteBtn (id: string, index: number){
+    Column(){
+      Text('删除').fontSize(16).fontWeight(600).fontColor(Color.White)
+    }.height('100%').width(60).backgroundColor(Color.Red).justifyContent(FlexAlign.Center)
+    .onClick(()=>{
+      // 通过ui列表项index删除
+      // this.datas.splice(index, 1)
+      // 通过id查找索引删除
+      this.datas.splice(this.datas.findIndex(value => value.id == id), 1)
+    })
+  }
+
   build() {
     Scroll() {
       Column() {
         // 支付
-        FreightCom()
+        FreightCom({totalPrice: this.price})
           .margin(10)
         // 商品列表
         Column({ space: 10 }) {
           ListTitleCom()
           // 自营区域
           List() {
-            ForEach(Array.from({ length: 3 }), (item: CartGood, index: number) => {
+            ForEach(this.datas, (item: CartGood, index: number) => {
               ListItem() {
-                GoodsListItem()
+                // item 普通变量不能传给 @Link
+                GoodsListItem({data: item})
+                // GoodsListItem({data: this.datas[index]})
               }
+              .swipeAction({end: this.deleteBtn(item.id, index)})
+            }, (item: CartGood, index: number) => {
+              // 解决删除元素对CheckBox的影响
+              // return item.id + index
+              return item.id
             })
           }
           .divider({ strokeWidth: .5, startMargin: 10, endMargin: 10, color: DEEP_GRAY })
@@ -53,7 +89,9 @@ struct ContentCom {
         .margin({ left: 10, right: 10 })
 
         // 空车 商品为空时显示
-        EmptyCom()
+        if (this.datas.length <= 0) {
+          EmptyCom()
+        }
       }
     }
     .align(Alignment.Top)
@@ -66,11 +104,12 @@ struct ContentCom {
 // 标题(显示商品种类)
 @Component
 struct TitleCom {
+  @Prop count: number
   build() {
     Row() {
       // 文字
       Stack({ alignContent: Alignment.Bottom }) {
-        Text(`购物车(10 )`)
+        Text(`购物车(${this.count})`)
           .height('100%')
         Text('')
           .width(25)
@@ -104,12 +143,36 @@ struct TitleCom {
   }
 }
 
+@Extend(Text)
+function redBorder() {
+  .backgroundColor(MAIN_RED)
+  .fontSize(12)
+  .fontColor(Color.White)
+  .padding(2)
+  .borderRadius(3)
+}
+
+@Extend(Text)
+function noredBorder() {
+  .fontSize(12)
+  .fontColor(Color.Gray)
+}
+
 // 运费（地址下方）
 @Component
 struct FreightCom {
   // 默认 69 可以由外部传入
-  minPrice: number = 69.00
-  totalPrice: number = 0
+  minPrice: number = 99.00
+  @Prop totalPrice: number = 0
+
+  needprice(){
+    let x = this.minPrice - this.totalPrice
+    if (x < 0) x = 0
+    return x
+  }
+  noyunfei(): boolean {
+    return this.needprice() <= 0
+  }
 
   build() {
     Column() {
@@ -136,7 +199,7 @@ struct FreightCom {
           Row() {
             Text() {
               Span('还需凑钱 ')
-              Span(`¥${(this.minPrice - this.totalPrice).toFixed(2)}`)
+              Span(`¥${this.needprice().toFixed(2)}`)
                 .fontColor(MAIN_RED)
               Span('可免运费')
             }
@@ -146,40 +209,45 @@ struct FreightCom {
               .width(15)
           }
         }
+        .height(20)  // 高度和按钮高度对齐，避免隐藏按钮出现高度变化。
 
         // 按钮
-        Button() {
-          Row() {
-            Text('去凑单')
-              .fontColor(Color.White)
-              .fontSize(12)
-            Image($r('app.media.ic_public_arrow_right'))
-              .height(14)
-              .width(10)
-              .fillColor(Color.White)
+        if (!this.noyunfei()) {
+          Button() {
+            Row() {
+              Text('去凑单')
+                .fontColor(Color.White)
+                .fontSize(12)
+              Image($r('app.media.ic_public_arrow_right'))
+                .height(14)
+                .width(10)
+                .fillColor(Color.White)
+            }
+            .backgroundColor(MAIN_RED)
+            .borderRadius(20)
+            .padding({ left: 10, top: 3, bottom: 3, right: 2 })
           }
-          .backgroundColor(MAIN_RED)
-          .borderRadius(20)
-          .padding({ left: 10, top: 3, bottom: 3, right: 2 })
         }
       }
       .width('100%')
 
       // 运费足够 提示
       Row({ space: 5 }) {
-        Text('运费')
-          .backgroundColor(MAIN_RED)
-          .fontSize(12)
-          .fontColor(Color.White)
-          .padding(2)
-          .borderRadius(3)
+        if (this.noyunfei()) {
+          Text('运费').noredBorder()
+        } else {
+          Text('运费').redBorder()
+        }
         Divider()
           .vertical(true)
           .height(12)
           .strokeWidth(2)
-        Text('已免运费')
-          .fontSize(12)
-          .fontColor(Color.Gray)
+
+        if (this.noyunfei()) {
+          Text('已免运费').redBorder()
+        } else {
+          Text('已免运费').noredBorder()
+        }
         Image('/common/day08-10/yhd/ic_yhd_order_info.png')
           .width(15)
 
@@ -197,6 +265,10 @@ struct FreightCom {
 // 支付（最下方组件）
 @Component
 struct PayCom {
+  @Prop price: number
+  @Prop count: number
+  compute: (names: string[]) => void = ()=>{}
+
   build() {
     Row() {
       Row() {
@@ -204,6 +276,10 @@ struct PayCom {
           group: 'cart'
         })
           .selectedColor(MAIN_RED)
+          .onChange((value: CheckboxGroupResult) =>{
+            let names: string[] = value.name
+            this.compute(names)
+          })
 
         Text('全选')
           .fontSize(12)
@@ -214,9 +290,9 @@ struct PayCom {
           .fontSize(14)
         PriceCom({
           fontColor: Color.Black,
-          price: 0
+          price: this.price
         })
-        Button(`入会结算(0)`)
+        Button(`入会结算(${this.count})`)
           .fontColor('#ffe3cc')
           .backgroundColor(Color.Black)
           .fontSize(14)
@@ -305,20 +381,22 @@ struct ListTitleCom {
 // 列表项：
 @Component
 struct GoodsListItem {
+  @ObjectLink data: CartGood
+
   build() {
     Row({ space: 10 }) {
       // 左
       Checkbox({
+        name: this.data.id,
         group: 'cart'
       })
         .shape(CheckBoxShape.CIRCLE)
         .selectedColor(MAIN_RED)
 
-
       // 右
       Row({ space: 8 }) {
         // 商品图片
-        Image('https://m.360buyimg.com/mobilecms/s558x558_jfs/t1/188208/35/38739/41823/6515995cF15cdb08a/cf82ab82e3e36eb7.jpg!q50.jpg.webp')
+        Image($r(this.data.good.imageurl))
           .width(90)
           .padding(5)
           .border({ width: .5, color: DEEP_GRAY })
@@ -326,7 +404,7 @@ struct GoodsListItem {
         //   信息
         Column() {
           // 标题
-          Text('商品')
+          Text(this.data.good.wname)
             .maxLines(2)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .fontSize(14)
@@ -339,10 +417,10 @@ struct GoodsListItem {
               Row() {
                 Image($r('app.media.ic_yhd_hyj'))
                   .width(35)
-                PriceCom({ price: 10.00 })
+                PriceCom({ price: this.data.good.jdPrice })
               }
 
-              PriceCom({ discard: true, fontColor: DEEP_GRAY, price: 19.00 })
+              PriceCom({ discard: true, fontColor: DEEP_GRAY, price: this.data.good.jdMainPrice })
             }
             .alignItems(HorizontalAlign.Start)
 
@@ -350,8 +428,13 @@ struct GoodsListItem {
 
             // 个数 Counter 内置组件
             Counter() {
-              Text('2')
-            }
+              Text(this.data.count.toString())
+            }.onInc(()=>{
+              this.data.count++
+            }).onDec(()=>{
+              if (this.data.count <= 1) return
+              this.data.count--
+            })
 
             .scale({ x: .8, y: .8 })
           }
