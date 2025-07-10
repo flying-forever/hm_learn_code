@@ -38,6 +38,7 @@ export default struct Main {
     }
     .height('100%')
     .backgroundColor(LIGHT_GRAY)
+
   }
 }
 

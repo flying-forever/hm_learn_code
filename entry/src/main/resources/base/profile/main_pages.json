@@ -1,0 +1,9 @@
+{
+  "src": [
+    "pages/gwc_demo",
+    "pages/Index",
+    "pages/bk_demo",
+    "pages/xcf_homepage",
+    "pages/xcf_detailpage"
+  ]
+}

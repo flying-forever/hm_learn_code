@@ -140,7 +140,11 @@ const username: string = '我不是药神'
             return value;
           })
         } })
-      })
+      },
+      //   (item: PLItemData, index: number) => {
+      //   return item.name + item.content
+      // }
+      )
     }.width('100%')
   }
 }
