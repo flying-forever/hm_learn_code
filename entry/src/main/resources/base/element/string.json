@@ -10,6 +10,14 @@
     },
     {
       "name": "EntryAbility_label",
+      "value": "CTest"
+    },
+    {
+      "name": "newAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "newAbility_label",
       "value": "label"
     }
   ]

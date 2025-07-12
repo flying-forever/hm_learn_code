@@ -4,6 +4,9 @@
     "pages/Index",
     "pages/bk_demo",
     "pages/xcf_homepage",
-    "pages/xcf_detailpage"
+    "pages/xcf_detailpage",
+    "pages/jzb_demo",
+    "pages/jzb_add",
+    "pages/abilityTestPage"
   ]
 }

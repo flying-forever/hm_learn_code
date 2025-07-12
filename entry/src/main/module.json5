@@ -1,10 +1,5 @@
 {
   "module": {
-    "requestPermissions": [
-      {
-        "name": "ohos.permission.INTERNET"
-      }
-    ],
     "name": "entry",
     "type": "entry",
     "description": "$string:module_desc",
@@ -35,6 +30,20 @@
             ]
           }
         ]
+      },
+      {
+        "name": "newAbility",
+        "srcEntry": "./ets/newability/newAbility.ets",
+        "description": "$string:newAbility_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:newAbility_label",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background"
+      }
+    ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.INTERNET"
       }
     ],
     "extensionAbilities": [
