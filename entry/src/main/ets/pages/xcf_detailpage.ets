@@ -6,8 +6,9 @@ import { Category } from './xcf_categoryData';
 @Component
 struct CategoryPage {
   // 渲染食物列表
-  @Prop foods: Food[] = []
-  @Prop category: Category
+  // 作为一个页面，不能使用@Prop来接收属性。它应该有独立性。
+  @State foods: Food[] = []
+  @State category: Category = {id: '', title: '', cover: ''}
 
   aboutToAppear(): void {
     // 接收路由传递而来的数据

@@ -6,7 +6,8 @@
     "pages/xcf_homepage",
     "pages/xcf_detailpage",
     "pages/jzb_demo",
-    "pages/jzb_add",
-    "pages/abilityTestPage"
+    "pages/abilityTestPage",
+    "pages/t_objectState",
+    "pages/t_Navigation"
   ]
 }

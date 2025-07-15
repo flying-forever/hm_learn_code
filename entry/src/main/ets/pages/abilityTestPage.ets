@@ -14,3 +14,5 @@ struct AbilityTestPage {
     }
   }
 }
+
+console.log('--> abilityTestPage running')
