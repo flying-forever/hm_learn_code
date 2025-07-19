@@ -20,7 +20,7 @@ export default class EntryAbility extends UIAbility {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
     // 此启动页面
-    windowStage.loadContent('/pages/kxyx_demo'.slice(1), (err) => {
+    windowStage.loadContent('/pages/4bookstore/bookdemo'.slice(1), (err) => {
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;
