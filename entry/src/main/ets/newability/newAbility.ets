@@ -6,6 +6,7 @@ const DOMAIN = 0x0000;
 
 export default class newAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    // console.log(want.parameters?.info.toString())
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onCreate');
   }
 

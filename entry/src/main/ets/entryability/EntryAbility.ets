@@ -8,6 +8,7 @@ export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onCreate');
+    // console.log(JSON.stringify(want.parameters))
   }
 
   onDestroy(): void {
@@ -19,7 +20,7 @@ export default class EntryAbility extends UIAbility {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
     // 此启动页面
-    windowStage.loadContent('/pages/kxyx_demo'.slice(1), (err) => {
+    windowStage.loadContent('/pages/3AbilityMode/a'.slice(1), (err) => {
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;
@@ -41,5 +42,26 @@ export default class EntryAbility extends UIAbility {
   onBackground(): void {
     // Ability has back to background
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onBackground');
+  }
+
+
+  // todo 触发生命周期验证
+  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    // console.log('hello')
+    // let x =  want.parameters?.info
+    // hilog.info(DOMAIN, 'testTag', x?.toString() ?? '123')
+    hilog.info(DOMAIN, 'testTag', '%{public}s', 'onNewWant');
+  }
+
+  onWindowStageWillDestroy(windowStage: window.WindowStage): void {
+
+  }
+
+  onBackPressed(): boolean {
+    return false
+  }
+
+  onDump(params: string[]): string[] {
+    return ['']
   }
 }

@@ -9,6 +9,17 @@
     "pages/abilityTestPage",
     "pages/t_objectState",
     "pages/t_Navigation",
-    "pages/kxyx_demo"
+    "pages/kxyx_demo",
+    "pages/1wrapBuilder/page",
+    "pages/1wrapBuilder/expriment",
+    "pages/2router/pa",
+    "pages/2router/pb",
+    "pages/see_WeChatPage",
+    "pages/see_WeChatPage_new",
+    "pages/t7_picture_animate",
+    "pages/t8_list_to_swiper",
+    "pages/p3_WeChatPage",
+    "pages/3AbilityMode/a",
+    "pages/3AbilityMode/see_Page1"
   ]
 }
