@@ -21,6 +21,10 @@
     "pages/p3_WeChatPage",
     "pages/3AbilityMode/a",
     "pages/3AbilityMode/see_Page1",
-    "pages/4bookstore/bookdemo"
+    "pages/4bookstore/bookdemo",
+    "pages/4bookstore/newbook",
+    "pages/4bookstore/modifybook",
+    "pages/5AppStorage/appstorage_demo",
+    "pages/5AppStorage/detail"
   ]
 }

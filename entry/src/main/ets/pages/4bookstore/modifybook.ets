@@ -1,4 +1,9 @@
+import { Book, BookRequest } from './bookdemo'
+import { promptAction, router } from '@kit.ArkUI'
 
+interface RouterP {
+  id: number
+}
 
 @Entry
 @Component
@@ -6,9 +11,16 @@ struct BookShelf_Edit {
   @State bookname: string = ''
   @State author: string = ''
   @State publisher: string = ''
+  bid: number = -1
 
   aboutToAppear(): void {
-
+    let id: number = (router.getParams() as RouterP).id
+    BookRequest.getBook(id).then((value: Book | null)=>{
+      this.bookname = value?.bookname ?? ''
+      this.author = value?.author ?? ''
+      this.publisher = value?.publisher ?? ''
+      this.bid = value?.id ?? -1
+    })
   }
 
   build() {
@@ -61,6 +73,16 @@ struct BookShelf_Edit {
           .type(ButtonType.Normal)
           .borderRadius(10)
           .onClick(() => {
+
+            BookRequest.putBook(this.bid, {
+              bookname: this.bookname,
+              author: this.author,
+              publisher: this.publisher,
+              id: this.bid
+            }).then(()=>{
+              promptAction.openToast({message: `修改成功：${this.bookname}`})
+              router.back()
+            })
           })
 
       }

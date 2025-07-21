@@ -2,21 +2,27 @@ import { Want, common } from '@kit.AbilityKit'
 import { BusinessError } from '@kit.BasicServicesKit';
 import { AExport } from './AExport';
 
-// todo 4 ：是存放AbilityStage的文件被页面导入，会导致它失效吗
+// todo 6 成功：从外部文件导入一个普通的变量（默认只读），和一个更新它的函数。
+// import {  gKey, changeGKey } from './AExport';
+
+// todo 7 成功：从外部导入一个LocalStorage
+// import { ls } from './Storage';
+
+// todo 4 失败：含多个export class的AbilityStage文件将会失效
 // import { AStage } from './AbilityStage';
 
-// todo 1 全局变量共享，无法在UIAbility间共享，每个UIAbility都重新执行这段代码，重新声明一个gKey变量。
+// todo 1 失败：全局变量共享，无法在UIAbility间共享，每个UIAbility都重新执行这段代码，重新声明一个gKey变量。
 // let gKey: string | undefined
 // if (gKey == undefined) {
 //   gKey = 'Key'
 // }
 
-// todo 2 正常数据共享：AppStorage
+// todo 2 成功：正常数据共享：AppStorage
 // if (! AppStorage.get('myKey')){
 //   AppStorage.setOrCreate('myKey', 'Key')
 // }
 
-// todo 3 全局变量单例共享：失败，每次拿到的是新实例。是因为每次声明一个新的类A吗？
+// todo 3 失败：全局变量单例共享，每次拿到的是新实例。是因为每次声明一个新的类A吗？
 // class A {
 //   private static instance: A
 //   key: string
@@ -35,11 +41,12 @@ import { AExport } from './AExport';
 // }
 // let a = A.getInstance('Key')
 
-// todo 4 从声明Stage的文件中导入单实例类：单实例成功，但指定实例模式需要的AbilityStage失效。为什么？
+// todo 4 失败：从声明Stage的文件中导入单实例类，但指定实例模式需要的AbilityStage失效。为什么？
 // let a = AStage.getInstance('Key')
 
-// todo 5 单实例成功：从一个单独的文件导出类
-let a = AExport.getInstance('Key')
+// todo 5 成功：单实例。从一个单独的文件导出类
+// let a = AExport.getInstance('Key')
+
 
 @Component struct TryAbility {
   // context = getContext(this) as common.UIAbilityContext;
@@ -50,8 +57,14 @@ let a = AExport.getInstance('Key')
   // todo 2
   // @StorageLink('myKey') myKey: string = 'Key'
 
-  // todo 4
-  @State myKey: string = a.key
+  // todo 4 & 5
+  // @State myKey: string = a.key
+
+  // todo 6
+  // @State myKey: string = gKey
+
+  // todo 7
+  @LocalStorageLink('key') myKey: string = 'abc'
 
   build(){
     Column(){
@@ -63,7 +76,7 @@ let a = AExport.getInstance('Key')
       // todo 1
       // this.myKey = gKey!
 
-      // todo 3 &4
+      // todo 3 & 4
       // this.myKey = a.key
 
       let wantInfo: Want = {
@@ -82,18 +95,21 @@ let a = AExport.getInstance('Key')
         console.log('start Ability failed...')
       })
 
-      if (this.myKey != 'Keyxxx') {
-        // this.myKey += 'x'
+      if (this.myKey != 'Keyxxxx') {
+        this.myKey += 'x'
         // todo 1
         // gKey += 'x'
-        // todo 3 &4
-        a.key += 'x'
+        // todo 3 & 4 & 5
+        // a.key += 'x'
+        // todo 6
+        // changeGKey('x')
       }
     })
   }
 }
 
-@Entry
+// todo 8 成功：使用WindowStage在loadContent传入的LocalStorage实例。
+@Entry({useSharedStorage: true})
 @Component
 struct AAA {
   build(){

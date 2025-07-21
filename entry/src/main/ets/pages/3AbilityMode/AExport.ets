@@ -15,3 +15,8 @@ export class AExport {
     return AExport.instance
   }
 }
+
+export let gKey: string = 'Key'
+export function changeGKey(add: string){
+  gKey += add
+}

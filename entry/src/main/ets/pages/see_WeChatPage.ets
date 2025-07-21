@@ -38,12 +38,12 @@ struct SharedElementTransitionPage {
               .borderRadius(10)
               .onClick(() => {
                 this.selectedIndex = index
-                animateTo({
-                  duration: 300,
-                  curve: curves.springMotion()
-                }, () => {
+                // animateTo({
+                //   duration: 300,
+                //   curve: curves.springMotion()
+                // }, () => {
                   this.isDetail = true
-                })
+                // })
               })
               .geometryTransition(`sharedImage${index}`)
               .id(`sharedImage${index}`)

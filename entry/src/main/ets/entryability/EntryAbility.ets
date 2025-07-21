@@ -4,9 +4,15 @@ import { window } from '@kit.ArkUI';
 
 const DOMAIN = 0x0000;
 
+// todo 此文件的顶层代码，在拉起UIAbility时并不会被重复执行，
+console.log('do: EntryAbility file')
+let ls: LocalStorage = new LocalStorage()
+ls.setOrCreate('key', 'Key')
+
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
+
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onCreate');
     // console.log(JSON.stringify(want.parameters))
   }
@@ -20,7 +26,9 @@ export default class EntryAbility extends UIAbility {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
     // 此启动页面
-    windowStage.loadContent('/pages/4bookstore/bookdemo'.slice(1), (err) => {
+    let temp: string = '/pages/5AppStorage/appstorage_demo'
+    let doing: string = '/pages/4bookstore/bookdemo'
+    windowStage.loadContent(doing.slice(1), ls, (err) => {
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;
