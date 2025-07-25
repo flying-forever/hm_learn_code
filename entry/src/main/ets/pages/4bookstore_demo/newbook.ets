@@ -1,13 +1,8 @@
 import { promptAction, PromptAction, router } from '@kit.ArkUI'
-import { request } from '@kit.BasicServicesKit'
 import { http } from '@kit.NetworkKit'
-import { Book, creator } from './bookdemo'
 import { JSON } from '@kit.ArkTS'
-
-interface PostNewResponse {
-  message: string,
-  data: Book
-}
+import { Book, BookRequest, PostNewResponse } from './core'
+import { creator } from './core'
 
 @Entry
 @Component
@@ -74,7 +69,12 @@ struct BookShelf_Add {
               promptAction.openToast({message: '有字段为空', duration: 1000})
             }
             // 2 发起请求
-            this.postNewBooke().then(()=>{
+            BookRequest.postNewBooke({
+              id: -1,
+              bookname: this.bookname,
+              author: this.author,
+              publisher: this.publisher
+            }).then(()=>{
               promptAction.openToast({message: `添加成功：${this.bookname}`, duration: 1000})
               router.back()
             })
@@ -88,31 +88,5 @@ struct BookShelf_Add {
     .backButtonIcon($r('app.media.ic_public_arrow_left'))
   }
 
-  async postNewBooke(){
-    let req = http.createHttp()
-    return req.request(`https://hmajax.itheima.net/api/books`, {
-      method: http.RequestMethod.POST,
-      header: {
-        contentType: 'application/json'
-      },
-      extraData: {
-        bookname: this.bookname,
-        author: this.author,
-        publisher: this.publisher,
-        creator: creator,
-      }
-    }).then((res: http.HttpResponse)=>{
-      // todo 请求代码看文档，前面get是200代码成功
-      if (res.responseCode == 201) {
-        let book = JSON.parse(res.result.toString()) as PostNewResponse
-        console.log(`新增图书响应：${JSON.stringify(book)}`)
-        return Promise.resolve()
-      } else {
-        console.log(`响应错误：${res.result.toString()}`)
-        return Promise.reject()
-      }
-    }, (reason:string )=>{
-      console.log('新增图书，获取响应失败：', reason)
-    })
-  }
+
 }

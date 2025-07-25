@@ -26,9 +26,9 @@ export default class EntryAbility extends UIAbility {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
     // 此启动页面
-    let temp: string = '/pages/5AppStorage/appstorage_demo'
+    let temp: string = '/pages/9file/sysc_demo'
     let doing: string = '/pages/4bookstore/bookdemo'
-    windowStage.loadContent(doing.slice(1), ls, (err) => {
+    windowStage.loadContent(temp.slice(1), ls, (err) => {
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;

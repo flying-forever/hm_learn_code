@@ -1,5 +1,6 @@
-import { Book, BookRequest } from './bookdemo'
 import { promptAction, router } from '@kit.ArkUI'
+import { Book, BookRequest } from './core'
+import { creator } from './core'
 
 interface RouterP {
   id: number

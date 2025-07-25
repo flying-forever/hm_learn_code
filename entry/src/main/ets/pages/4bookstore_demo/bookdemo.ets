@@ -21,77 +21,14 @@
 * √ 保存，提示用户，跳转首页
  */
 
-import { PromptAction, promptAction, router } from '@kit.ArkUI'
+import { promptAction, router } from '@kit.ArkUI'
 import { http } from '@kit.NetworkKit'
+import { Book, DefaultResponse, BookListResponse } from './core'
+import { creator } from './core'
 
-export interface Book {
-  id: number
-  bookname: string
-  author: string
-  publisher: string
-}
-
-export interface DefaultResponse {
-  message: string
-  data: object
-}
-
-export interface BookListResponse {
-  message: string
-  data: Book[]
-}
-
-export interface BookResponse {
-  message: string
-  data: Book
-}
-
-export const creator: string = 'mjx'
-
-export class BookRequest {
-  static async getBook(id: number): Promise<Book | null>{
-    let hp = http.createHttp()
-    return hp.request(`https://hmajax.itheima.net/api/books/${id}`).then((value: http.HttpResponse)=>{
-      if (value.responseCode == 200) {
-        let r = JSON.parse(value.result.toString()) as BookResponse
-        return r.data
-      } else {
-        console.log(`响应错误：${value.result.toString()}`)
-        return null
-      }
-    }, (reason: string)=>{
-      console.log(`获取响应失败：${reason}`)
-      return null
-    })
-  }
-
-  static async putBook(id: number, book: Book): Promise<Book | null>{
-    let hp = http.createHttp()
-    return hp.request(`https://hmajax.itheima.net/api/books/${id}`, {
-      method: http.RequestMethod.PUT,
-      header: {
-        contentType: 'application/json'
-      },
-      extraData: {
-        bookname: book.bookname,
-        author: book.author,
-        publisher: book.publisher,
-        creator: creator
-      }
-    }).then((value: http.HttpResponse)=>{
-      if (value.responseCode == 200) {
-        let r = JSON.parse(value.result.toString()) as BookResponse
-        return r.data
-      } else {
-        console.log(`响应错误：${value.result.toString()}`)
-        return null
-      }
-    }, (reason: string)=>{
-      console.log(`获取响应失败：${reason}`)
-      return null
-    })
-  }
-}
+let a: Book | string = ''
+let b = a as Object as Book
+b.id
 
 @Entry
 @Component
@@ -128,7 +65,7 @@ struct Day02_01_BookShelf {
           .onClick(() => {
             // 跳转到编辑页
             console.log('click 跳转到编辑页')
-            router.pushUrl({url: '/pages/4bookstore/modifybook'.slice(1), params: {
+            router.pushUrl({url: '/pages/4bookstore_demo/modifybook'.slice(1), params: {
               id: item.id
             }}, (err)=>{
               // todo 没有错误信息也会调用这个回调，此时err为`undefined`
@@ -175,7 +112,9 @@ struct Day02_01_BookShelf {
         .onClick(() => {
           console.log('click add book')
           router.pushUrl({
-            url: 'pages/4bookstore/newbook'
+            url: 'pages/4bookstore_demo/newbook',
+          }).catch((err: string)=>{
+            console.log('跳转错误add', err)
           })
         })
     }
@@ -201,9 +140,9 @@ struct Day02_01_BookShelf {
             confirm: {
               value: "删除",  // 按钮内文本
               action: ()=>{
-                this.deleteBook(item).then(()=>{
-                  this.books.splice(this.books.findIndex((v:Book)=>{return v.id == item.id}), 1)
-                })
+                // this.deleteBook(item).then(()=>{
+                //   this.books.splice(this.books.findIndex((v:Book)=>{return v.id == item.id}), 1)
+                // })
                 console.log(`删除:${item.bookname}`)
               }
             }
@@ -214,24 +153,24 @@ struct Day02_01_BookShelf {
 
   }
 
-  aboutToAppear(): void {
-    this.getBooks().then(()=>{
-      this.isLoading = false
-    })
-  }
+  // aboutToAppear(): void {
+  //   this.getBooks().then(()=>{
+  //     this.isLoading = false
+  //   })
+  // }
 
-  onPageShow(): void {
-    this.isLoading = true
-    this.getBooks().then(()=>{
-      this.isLoading = false
-    })
-  }
+  // onPageShow(): void {
+  //   this.isLoading = true
+  //   this.getBooks().then(()=>{
+  //     this.isLoading = false
+  //   })
+  // }
 
   // 修改数据库，不更新ui
   async deleteAll(){
     let promises: Promise<void>[] = []
     for(let item of this.books) {
-      promises.push(this.deleteBook(item))
+      // promises.push(this.deleteBook(item))
     }
     return Promise.all(promises).then(()=>{
       console.log('deleteAll 全部删除成功')
@@ -241,39 +180,7 @@ struct Day02_01_BookShelf {
     })
   }
 
-  // 请求数据并更新ui，两部分一起封装
-  async getBooks(){
-    let hp = http.createHttp()
-    return hp.request(`https://hmajax.itheima.net/api/books?creator=${this.creator}`).then((value: http.HttpResponse)=>{
-      if (value.responseCode == 200) {
-        let r = JSON.parse(value.result.toString()) as BookListResponse
-        this.books = r.data
-        console.log('长度：', r.data.length.toString())
-      } else {
-        console.log(`响应错误：${value.result.toString()}`)
-      }
-    }, (reason: string)=>{
-      console.log(`获取响应失败：${reason}`)
-    })
-  }
 
-  // 用上了resolve
-  async deleteBook(item: Book) {
-    let req = http.createHttp()
-    return req.request(`https://hmajax.itheima.net/api/books/${item.id}`, {
-      method: http.RequestMethod.DELETE
-    }).then((res: http.HttpResponse)=>{
-      if(res.responseCode == 200) {
-        console.log(`成功删除：${item.bookname}`)
-        Promise.resolve(item.id)
-      } else {
-        console.log(`响应失败：`, res.result.toString())
-        Promise.reject()
-      }
-    }, (reason: string )=>{
-      console.log('deleteBook 获取响应失败:', reason)
-    })
-  }
 }
 
 @Component

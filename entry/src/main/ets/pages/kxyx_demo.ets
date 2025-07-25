@@ -18,10 +18,11 @@ struct Day01_07_Jokes {
   @State jokes: string [] = []
   @State refreshing: boolean = false
   @State showRetureTop: boolean = false
-  jokeNum: number = 5  // 下拉刷新
-  addJokeNum: number = 3  // 上拉刷新
+  jokeNum: number = 15  // 下拉刷新
+  addJokeNum: number = 15  // 上拉刷新
   listScroller: Scroller = new Scroller()
   readonly host: string = `api-vue-base.itheima.net`
+  timeid: number = 0
 
   aboutToAppear(): void {
     console.log('aboutToAppear')
@@ -65,7 +66,8 @@ struct Day01_07_Jokes {
         }.padding(10).layoutWeight(1)
         // todo 触底加载
         .onScrollIndex((start, end, center)=>{
-          if(end == this.jokes.length - 1) {
+          // if(end == this.jokes.length - 2) {  // todo `-1`就是触底加载更多。
+          if(this.jokes.length - end == 10) {  // 数据量改大一点就不会滑到底了
             this.addSomeJokes()
           }
           // 控制回到顶部按钮显示

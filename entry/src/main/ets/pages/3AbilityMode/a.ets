@@ -104,6 +104,12 @@ import { AExport } from './AExport';
         // todo 6
         // changeGKey('x')
       }
+
+      // todo 从context直接获取应用信息
+      let x: string = this.context.abilityInfo.name
+      let y: string = this.context.abilityInfo.moduleName
+      let z: string = this.context.abilityInfo.bundleName
+      console.log('context获取信息:', x, y, z)  // ..., com.example.new
     })
   }
 }
