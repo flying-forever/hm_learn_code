@@ -1,24 +1,32 @@
 /*
 todo 首页
-* 1 获取用户数据并渲染
+* 1 √ 获取用户数据并渲染
 todo 编辑页
-* 1 获取用户数据
-* 2 修改用户信息（昵称，邮箱，介绍，性别）
-* 3 上传头像（选择，拷贝缓存，上传）
-* 4 保存提交，跳回首页。
+* 1 √ 获取用户数据（路由参数传递）
+* 2 √ 修改用户信息（昵称，邮箱，介绍，性别）
+*   a. 性别选择器
+* 3 √ 上传头像（选择，拷贝缓存，上传）
+* 4 √ 保存提交，跳回首页。
  */
 import { router } from '@kit.ArkUI'
-import { SyscRequest } from './sysc_demo_core'
+import { SyscRequest, Userinfo } from './sysc_demo_core'
 
 @Entry
 @Component
 struct Day02_03_UserInfo_Home {
-  onPageShow(): void {
+  @State info: Userinfo = new Userinfo()
 
+  async doing() {
+    this.info = await SyscRequest.get_self_info()
+  }
+
+  onPageShow(): void {
+    this.doing()
   }
 
   build() {
     Stack() {
+      // Image('http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/ajax/17534521586460.7981902162690517.png').width(50).height(50).zIndex(5)
       Image($r('app.media.ic_public_nav_bg'))
       Column() {
         this.navBarBuilder()
@@ -92,7 +100,7 @@ struct Day02_03_UserInfo_Home {
   userInfoBuilder() {
     // 头像+菜单
     Row() {
-      Image($r('app.media.ic_public_joke_logo'))
+      Image(this.info.avatar ?? $r('app.media.ic_public_joke_logo'))
         .width(70)
         .height(70)
         .borderRadius(35)
@@ -111,11 +119,11 @@ struct Day02_03_UserInfo_Home {
     Row({ space: 10 }) {
       Text() {
         // 用户昵称
-        Span('昵称')
+        Span(this.info.nickname)
           .fontWeight(FontWeight.Bold)
           .fontSize(18)
         // 性别 // ImageSpan($r('app.media.ic_public_male')) 男孩子
-        ImageSpan($r(0 ? 'app.media.ic_public_male' : 'app.media.ic_public_female'))// 女孩子
+        ImageSpan($r(this.info.gender ? 'app.media.ic_public_male' : 'app.media.ic_public_female'))// 女孩子
           .width(20)
           .margin({ left: 5 })
       }
@@ -127,7 +135,7 @@ struct Day02_03_UserInfo_Home {
         .backgroundColor('#f8f8fa')
         .borderRadius(10)
         .onClick(() => {
-          router.push({url: '/pages/9file/sysc_demo_modify'.slice(1)})
+          router.push({url: '/pages/9file/sysc_demo_modify'.slice(1), params: this.info})
         })
       Image($r('app.media.ic_public_input_code'))
         .fillColor(Color.Gray)
@@ -143,11 +151,11 @@ struct Day02_03_UserInfo_Home {
     Column({ space: 8 }) {
       TextInfo({
         title: '简介',
-        info: '简介'
+        info: this.info.desc
       })
       TextInfo({
         title: '邮箱',
-        info: 'xxx@qq.com'
+        info: this.info.email
       })
     }
     .width('100%')

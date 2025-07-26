@@ -1,8 +1,7 @@
-/*
-*
- */
+
 
 import { promptAction, router } from '@kit.ArkUI';
+import { SyscImg, SyscRequest, Userinfo } from './sysc_demo_core';
 
 
 // 上传的响应体
@@ -15,6 +14,11 @@ interface UploadResponse {
 @Component
 struct Page02_UserEdit {
   genders: string[] = ['男', '女']
+  @State info: Userinfo = new Userinfo()
+
+  onPageShow(): void {
+    this.info = router.getParams() as Userinfo
+  }
 
   build() {
     Column({ space: 20 }) {
@@ -30,7 +34,7 @@ struct Page02_UserEdit {
         // 用户昵称
         Row() {
           TextLabel({ title: '昵称:' })
-          TextInput({ text: '用户昵称' })
+          TextInput({ text: $$this.info.nickname })
             .backgroundColor(Color.Transparent)
             .height(20)
             .padding(0)
@@ -41,7 +45,7 @@ struct Page02_UserEdit {
         // 有限
         Row() {
           TextLabel({ title: '邮箱:' })
-          TextInput({ text: '用户邮箱' })
+          TextInput({ text: $$this.info.email })
             .backgroundColor(Color.Transparent)
             .height(20)
             .padding(0)
@@ -52,7 +56,7 @@ struct Page02_UserEdit {
         //  性别
         Row() {
           TextLabel({ title: '性别:' })
-          Text(0 == 0 ? '男' : '女')
+          Text(this.info.gender == 0 ? '男' : '女')
             .fontSize(14)
             .layoutWeight(1)
             .onClick(() => {
@@ -69,7 +73,7 @@ struct Page02_UserEdit {
         // 用户简介
         Column({ space: 10 }) {
           TextLabel({ title: '一句话介绍:' })
-          TextInput({ text: '一句话介绍' })
+          TextInput({ text: $$this.info.desc })
             .backgroundColor(Color.Transparent)
             .height(20)
             .padding(0)
@@ -91,7 +95,7 @@ struct Page02_UserEdit {
   avatarBuilder() {
     // 头像
     Stack() {
-      Image($r('app.media.ic_public_joke_logo'))
+      Image(this.info.avatar ?? $r('app.media.ic_public_joke_logo'))
         .width(70);
       Text()
         .size({ width: '100%', height: '100%' })
@@ -107,7 +111,10 @@ struct Page02_UserEdit {
     .alignSelf(ItemAlign.Start)
     .onClick(async () => {
       // TODO 上传图片
-
+      let uri: string = await SyscImg.drag_pick()
+      let cache_uri: string = await SyscImg.img_save_cache(uri)
+      let result_uri: string = await SyscImg.upload(cache_uri)
+      this.info.avatar = result_uri
     })
 
   }
@@ -128,8 +135,11 @@ struct Page02_UserEdit {
       Text('保存')
         .fontColor('#448ef7')
         .fontWeight(FontWeight.Bold)
-        .onClick(() => {
+        .onClick(async () => {
           // 提交用户数据
+          await SyscRequest.post_self_info(this.info)
+          promptAction.openToast({message: '保存成功'})
+          router.back()
         })
     }
     .width('100%')
