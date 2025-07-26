@@ -59,14 +59,25 @@ struct Page02_UserEdit {
           Text(this.info.gender == 0 ? '男' : '女')
             .fontSize(14)
             .layoutWeight(1)
-            .onClick(() => {
-
-            })
+            // .onClick(() => {
+            //
+            // })
           Image($r('app.media.ic_public_arrow_right'))
             .width(20)
             .fillColor(Color.Gray)
         }
         .width('100%')
+        .onClick(()=>{
+          // 性别选择
+          this.getUIContext().showTextPickerDialog({
+            range: ['男', '女'],
+            selected: this.info.gender,
+            canLoop: false,
+            onAccept: (value: TextPickerResult) => {
+              this.info.gender = value.index as (0 | 1)
+            }
+          })
+        })
 
         Divider()
 

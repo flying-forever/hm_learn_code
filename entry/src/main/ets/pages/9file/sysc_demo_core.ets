@@ -79,38 +79,6 @@ export class SyscImg {
 
       result_uri = await ret
       console.log(`网络uri保存完成...`)  // todo await阻塞不到里面的.then
-
-      // todo http版，失败
-      // let uri_in_cache: string = 'temp.png'
-      // let save_uri: string = `${getContext().cacheDir}/${uri_in_cache}`
-      //
-      // let f = fs.openSync(save_uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
-      // let buffer = new ArrayBuffer(500 * 500)
-      // fs.readSync(f.fd, buffer)
-      //
-      // let r = await http.createHttp().request('https://hmajax.itheima.net/api/uploadimg', {
-      //   method: http.RequestMethod.POST,
-      //   header: {
-      //     // contentType: 'multipart/form-data',
-      //     "Content-Type": "multipart/form-data",  // todo 上面的请求头应该是错了，现在拿到了第二个错误：{"code":2300026,"message":"Failed to open/read local data from file/application"}
-      //   },
-      //   multiFormDataList: [
-      //     {
-      //       name: 'img',
-      //       contentType: 'image/png',
-      //       remoteFileName: 'img',
-      //       // data: buffer,  // todo 错误：{"name":"BusinessError","code":401}
-      //       filePath: save_uri,  // 与data 2选1
-      //     }
-      //   ]
-      // })
-      //
-      // if (r.responseCode != 200) {
-      //   console.log(`请求错误, ${r.responseCode}, ${(r.result as default_xy).message}`)
-      // }
-      // let rr = JSON.parse(r.result.toString()) as default_xy
-      // console.log(`取出upload响应: ${JSON.stringify(rr)}`)
-
     }catch (e) {
       console.log(`upload err: ${JSON.stringify(e)}`)
     }
@@ -119,11 +87,13 @@ export class SyscImg {
 
 
   static async img_save_cache(uri: string) {
+    // let f = fs.openSync(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
+    let f = fs.openSync(uri, fs.OpenMode.READ_ONLY)  // todo 用非READ_ONLY模式，别人有权限问题（我没有）
+
     let uri_in_cache: string = 'temp.png'
     let save_uri: string = `${getContext().cacheDir}/${uri_in_cache}`
-
-    let f = fs.openSync(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
     let f_target = fs.openSync(save_uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
+
     try{
       let buffer: ArrayBuffer = new ArrayBuffer(300 * 300)
       fs.readSync(f.fd, buffer)
@@ -139,6 +109,7 @@ export class SyscImg {
     return uri_in_cache
   }
 
+
   static async drag_pick() {
     let picker = new photoAccessHelper.PhotoViewPicker()
     let re: photoAccessHelper.PhotoSelectResult = await picker.select({maxSelectNumber: 1})
@@ -150,6 +121,7 @@ export class SyscImg {
 
 
 export class SyscRequest {
+
   static async post_self_info(pinfo: Userinfo): Promise<void> {
     try {
       let r = await http.createHttp().request(`https://hmajax.itheima.net/api/settings`, {
@@ -177,6 +149,7 @@ export class SyscRequest {
       console.log(`err: ${err}`)
     }
   }
+
 
   static async get_self_info(): Promise<Userinfo> {
     let info = new Userinfo()

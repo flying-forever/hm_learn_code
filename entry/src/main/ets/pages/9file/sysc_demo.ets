@@ -4,7 +4,7 @@ todo 首页
 todo 编辑页
 * 1 √ 获取用户数据（路由参数传递）
 * 2 √ 修改用户信息（昵称，邮箱，介绍，性别）
-*   a. 性别选择器
+*   a. √ 性别选择器
 * 3 √ 上传头像（选择，拷贝缓存，上传）
 * 4 √ 保存提交，跳回首页。
  */
@@ -123,7 +123,7 @@ struct Day02_03_UserInfo_Home {
           .fontWeight(FontWeight.Bold)
           .fontSize(18)
         // 性别 // ImageSpan($r('app.media.ic_public_male')) 男孩子
-        ImageSpan($r(this.info.gender ? 'app.media.ic_public_male' : 'app.media.ic_public_female'))// 女孩子
+        ImageSpan($r((!this.info.gender) ? 'app.media.ic_public_male' : 'app.media.ic_public_female'))// 女孩子
           .width(20)
           .margin({ left: 5 })
       }
