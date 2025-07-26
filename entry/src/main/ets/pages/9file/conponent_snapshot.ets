@@ -98,6 +98,7 @@ async function saveButtonClick(buffer: ArrayBuffer) {
     // let f = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE)  // todo ? 是不是不用create，上面create这里仅打开？
     let f = fileIo.openSync(uri, fileIo.OpenMode.READ_WRITE)  // todo ? 是不是不用create，上面create这里仅打开？
     fileIo.writeSync(f.fd, buffer)
+    fileIo.closeSync(f.fd)  // todo 不关闭的话，不能立即在图库看到图片，需要等关闭应用。
 
     console.log(`saveButton end`)
   } catch (e) {
@@ -131,10 +132,11 @@ struct Conponent_snapshot {
   build() {
     Column(){
       Column(){
-        Text('今天').fontSize(32)
-        Text('天气不错')
+        Text('起来').fontSize(32)
+        Text('极寒交迫的奴隶')
       }
       .id('root')
+      .padding(8)
       .backgroundColor(Color.Green)
       .onClick(()=>{
         gogogo()

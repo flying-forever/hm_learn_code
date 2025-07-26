@@ -9,6 +9,7 @@ todo 编辑页
 * 4 √ 保存提交，跳回首页。
  */
 import { router } from '@kit.ArkUI'
+import { SyscAxios } from './sysc_demo_axios_core'
 import { SyscRequest, Userinfo } from './sysc_demo_core'
 
 @Entry
@@ -17,7 +18,10 @@ struct Day02_03_UserInfo_Home {
   @State info: Userinfo = new Userinfo()
 
   async doing() {
-    this.info = await SyscRequest.get_self_info()
+    // this.info = await SyscRequest.get_self_info()
+
+    // axios 测试
+    this.info = await SyscAxios.get_self_info()
   }
 
   onPageShow(): void {

@@ -1,6 +1,7 @@
 
 
 import { promptAction, router } from '@kit.ArkUI';
+import { SyscAxios } from './sysc_demo_axios_core';
 import { SyscImg, SyscRequest, Userinfo } from './sysc_demo_core';
 
 
@@ -122,10 +123,15 @@ struct Page02_UserEdit {
     .alignSelf(ItemAlign.Start)
     .onClick(async () => {
       // TODO 上传图片
-      let uri: string = await SyscImg.drag_pick()
-      let cache_uri: string = await SyscImg.img_save_cache(uri)
-      let result_uri: string = await SyscImg.upload(cache_uri)
-      this.info.avatar = result_uri
+      try {
+        let uri: string = await SyscImg.drag_pick()
+        let cache_uri: string = await SyscImg.img_save_cache(uri)
+        // let result_uri: string = await SyscImg.upload(cache_uri)
+        let result_uri: string = await SyscAxios.upload(cache_uri)  // axios版本
+        this.info.avatar = result_uri
+      } catch (e) {
+        console.log(`上传err: ${e}`)
+      }
     })
 
   }
@@ -148,7 +154,12 @@ struct Page02_UserEdit {
         .fontWeight(FontWeight.Bold)
         .onClick(async () => {
           // 提交用户数据
-          await SyscRequest.post_self_info(this.info)
+          // await SyscRequest.post_self_info(this.info)
+          try{
+            await SyscAxios.post_self_info(this.info)
+          } catch (e) {
+            console.log(`post err: ${e}`)
+          }
           promptAction.openToast({message: '保存成功'})
           router.back()
         })
