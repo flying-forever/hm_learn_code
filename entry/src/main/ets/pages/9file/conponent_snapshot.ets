@@ -22,11 +22,11 @@ async function getSnapshot(): Promise<ArrayBuffer> {
 }
 
 
-function save_image_buffer(buffer: ArrayBuffer): string {
+function save_image_buffer(buffer: ArrayBuffer, format: string='png'): string {
   // 保存到文件系统
   let cachedir: string = getContext().cacheDir
   let mode = fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE
-  let path = `${cachedir}/snap${Date.now()}.png`
+  let path = `${cachedir}/snap${Date.now()}.${format}`
 
   let f = fileIo.openSync(path, mode)
   fileIo.writeSync(f.fd, buffer)
@@ -110,15 +110,18 @@ async function saveButtonClick(buffer: ArrayBuffer) {
 async function gogogo() {
   // todo 1 压缩后还是马赛克
   // let buffer = await getSnapshot()
-  // let fullpath = save_image_buffer(buffer)
-  //
+  // let fullpath = save_image_buffer(buffer, 'jpeg')
+
+  let buffer2 = await getSnapshot()
+  let fullpath2 = save_image_buffer(buffer2, 'png')  
+
   // let buffer_read = read_image_to_buffer(fullpath)
   // let buffer_2 = await buffer_yaSuo(buffer_read)  // todo 直接用上面的buffer提示我ImageSource错误。
   // let path_2 = save_image_buffer(buffer_2)
 
 
   // todo 2 本地图片保存
-  resource2cache()
+  // resource2cache()
 
 
   // todo 3 保存图片到媒体库
@@ -132,8 +135,8 @@ struct Conponent_snapshot {
   build() {
     Column(){
       Column(){
+        Image($r('app.media.heart_fill')).width(50)
         Text('起来').fontSize(32)
-        Text('极寒交迫的奴隶')
       }
       .id('root')
       .padding(8)

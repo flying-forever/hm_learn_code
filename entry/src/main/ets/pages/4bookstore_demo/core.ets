@@ -1,10 +1,60 @@
 import { http } from '@kit.NetworkKit'
+import axios, {AxiosInstance, AxiosResponse} from '@ohos/axios'
+import { JSON } from '@kit.ArkTS'
+
+
+export class BookAxios {
+  static ins: AxiosInstance = axios.create({
+    baseURL: 'https://hmajax.itheima.net'
+  })
+
+  static async postBook(book: Book): Promise<Book> {
+    let bp: BookAxiosPost = book as BookAxiosPost
+    bp.creator = book_creator
+    let res: AxiosResponse<Book> = await BookAxios.ins.post<number, AxiosResponse<Book>, BookAxiosPost>('/api/books', bp)
+    return res.data  // todo 响应层数错了
+  }
+
+  static async getBooks(): Promise<Book[]> {
+    let res: AxiosResponse<BookListResponse> = await BookAxios.ins.get<number, AxiosResponse<BookListResponse>, null>(`/api/books?creator=${book_creator}`)
+    console.log(`getBooks`, JSON.stringify(res.data))
+    return res.data.data
+  }
+
+  static async getBook(id: number): Promise<Book>{
+    let res: AxiosResponse<BookResponse> = await BookAxios.ins.get<number, AxiosResponse<BookResponse>, null>(`/api/books/${id}`)
+    return res.data.data
+  }
+
+  static async putBook(id: number, book: Book): Promise<Book>{
+    let bp: BookAxiosPost = book as BookAxiosPost
+    bp.creator = book_creator
+    let res: AxiosResponse<Book> = await BookAxios.ins.put<number, AxiosResponse<Book>, BookAxiosPost>(`/api/books/${id}`, bp)
+    return res.data  // todo 响应层数错了
+  }
+
+  static async deleteBook(id: number): Promise<Book>{
+    try{
+      let res: AxiosResponse<Book> = await BookAxios.ins.delete<number, AxiosResponse<Book>, null>(`/api/books/${id}`)
+      return res.data  // todo 响应层数错了
+    }catch (e){
+      console.log(`deleteBook err: ${e}`)
+    }
+    return {bookname: '', publisher: '', author: '', id: -1}
+  }
+}
+
+interface BookAxiosPost extends Book {
+  creator: string
+}
+
+// ————————————————————————————————————————————————————————————
 
 export class BookRequest {
-  static async getBooks(creator: string): Promise<Book[]>  {
+  static async getBooks(): Promise<Book[]>  {
     let hp = http.createHttp()
     return new Promise((resolve, reject)=>{
-      hp.request(`https://hmajax.itheima.net/api/books?creator=${creator}`).then((value: http.HttpResponse)=>{
+      hp.request(`https://hmajax.itheima.net/api/books?creator=${book_creator}`).then((value: http.HttpResponse)=>{
         if (value.responseCode == 200) {
           let r = JSON.parse(value.result.toString()) as BookListResponse
           resolve(r.data)
@@ -38,22 +88,6 @@ export class BookRequest {
     })
   }
 
-  static async __getBook(id: number): Promise<Book | null>{
-    let hp = http.createHttp()
-    return hp.request(`https://hmajax.itheima.net/api/books/${id}`).then((value: http.HttpResponse)=>{
-      if (value.responseCode == 200) {
-        let r = JSON.parse(value.result.toString()) as BookResponse
-        return r.data
-      } else {
-        console.log(`响应错误：${value.result.toString()}`)
-        return null
-      }
-    }, (reason: string)=>{
-      console.log(`获取响应失败：${reason}`)
-      return null
-    })
-  }
-
   static async postNewBooke(book: Book){
     let req = http.createHttp()
     return req.request(`https://hmajax.itheima.net/api/books`, {
@@ -65,7 +99,7 @@ export class BookRequest {
         bookname: book.bookname,
         author: book.author,
         publisher: book.publisher,
-        creator: creator,
+        creator: book_creator,
       }
     }).then((res: http.HttpResponse)=>{
       // todo 请求代码看文档，前面get是200代码成功
@@ -93,7 +127,7 @@ export class BookRequest {
         bookname: book.bookname,
         author: book.author,
         publisher: book.publisher,
-        creator: creator
+        creator: book_creator
       }
     }).then((value: http.HttpResponse)=>{
       if (value.responseCode == 200) {
@@ -125,6 +159,22 @@ export class BookRequest {
       console.log('deleteBook 获取响应失败:', reason)
     })
   }
+
+  static async __getBook(id: number): Promise<Book | null>{
+    let hp = http.createHttp()
+    return hp.request(`https://hmajax.itheima.net/api/books/${id}`).then((value: http.HttpResponse)=>{
+      if (value.responseCode == 200) {
+        let r = JSON.parse(value.result.toString()) as BookResponse
+        return r.data
+      } else {
+        console.log(`响应错误：${value.result.toString()}`)
+        return null
+      }
+    }, (reason: string)=>{
+      console.log(`获取响应失败：${reason}`)
+      return null
+    })
+  }
 }
 
 export interface Book {
@@ -154,4 +204,4 @@ export interface PostNewResponse {
   data: Book
 }
 
-export let creator: string = 'mjx_smart'
+let book_creator: string = 'mjx_smart'

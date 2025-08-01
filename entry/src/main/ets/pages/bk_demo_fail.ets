@@ -2,7 +2,7 @@ console.log('in [bk_demo.ets]')
 
 @Entry
 @Component
-struct Index {
+struct Index_bk {
   @State isShow: boolean = false
   build(){
     Stack(){

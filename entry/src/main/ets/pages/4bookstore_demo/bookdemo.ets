@@ -23,8 +23,7 @@
 
 import { promptAction, router } from '@kit.ArkUI'
 import { http } from '@kit.NetworkKit'
-import { Book, DefaultResponse, BookListResponse } from './core'
-import { creator } from './core'
+import { Book, DefaultResponse, BookListResponse, BookRequest, BookAxios } from './core'
 
 let a: Book | string = ''
 let b = a as Object as Book
@@ -33,7 +32,6 @@ b.id
 @Entry
 @Component
 struct Day02_01_BookShelf {
-  creator: string = creator
   @State books: Book[] = []
   @State isLoading: boolean = true
   @State showAllDeleteBtn: boolean = false
@@ -140,9 +138,13 @@ struct Day02_01_BookShelf {
             confirm: {
               value: "删除",  // 按钮内文本
               action: ()=>{
-                // this.deleteBook(item).then(()=>{
+                // BookRequest.deleteBook(item).then(()=>{
                 //   this.books.splice(this.books.findIndex((v:Book)=>{return v.id == item.id}), 1)
                 // })
+
+                BookAxios.deleteBook(item.id).then(()=>{
+                  this.books.splice(this.books.findIndex((v:Book)=>{return v.id == item.id}), 1)
+                })
                 console.log(`删除:${item.bookname}`)
               }
             }
@@ -159,20 +161,27 @@ struct Day02_01_BookShelf {
   //   })
   // }
 
-  // onPageShow(): void {
-  //   this.isLoading = true
-  //   this.getBooks().then(()=>{
-  //     this.isLoading = false
-  //   })
-  // }
+  onPageShow(): void {
+    this.isLoading = true
+    // BookRequest.getBooks().then((books)=>{
+    //   this.isLoading = false
+    //   this.books = books
+    // })
+    BookAxios.getBooks().then((books)=>{
+      this.isLoading = false
+      this.books = books
+    })
+  }
 
   // 修改数据库，不更新ui
   async deleteAll(){
-    let promises: Promise<void>[] = []
+    let promises: Promise<Book>[] = []
     for(let item of this.books) {
       // promises.push(this.deleteBook(item))
+      promises.push(BookAxios.deleteBook(item.id))
     }
     return Promise.all(promises).then(()=>{
+      this.books = []
       console.log('deleteAll 全部删除成功')
       Promise.resolve()
     }, ()=>{

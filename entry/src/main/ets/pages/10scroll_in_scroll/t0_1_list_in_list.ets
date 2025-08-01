@@ -35,6 +35,7 @@ struct List_in_List {
               }.width("100%").height(100)
             }, (item: string) => item)
           }
+          // .nestedScroll({})
           .width("100%")
           .height("50%")
           .edgeEffect(EdgeEffect.None)

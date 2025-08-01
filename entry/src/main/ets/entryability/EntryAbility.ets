@@ -1,8 +1,11 @@
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
+import { HMRouterMgr } from '@hadss/hmrouter';
 
 const DOMAIN = 0x0000;
+
+const temp: string = '/pages_2/98global_router/trouble/Map_set'
 
 // todo 此文件的顶层代码，在拉起UIAbility时并不会被重复执行，
 console.log('do: EntryAbility file')
@@ -11,6 +14,11 @@ ls.setOrCreate('key', 'Key')
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    HMRouterMgr.openLog("INFO")
+    HMRouterMgr.init({
+      context: this.context
+    })
+
     this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
 
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onCreate');
@@ -26,8 +34,6 @@ export default class EntryAbility extends UIAbility {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
     // 此启动页面
-    let temp: string = '/pages/9file/sysc_demo'
-    let doing: string = '/pages/4bookstore/bookdemo'
     windowStage.loadContent(temp.slice(1), ls, (err) => {
       if (err.code) {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));

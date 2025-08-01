@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "har_library",
+    "type": "har",
+    "routerMap": "$profile:route_map",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

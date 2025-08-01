@@ -1,8 +1,7 @@
 import { promptAction, PromptAction, router } from '@kit.ArkUI'
 import { http } from '@kit.NetworkKit'
 import { JSON } from '@kit.ArkTS'
-import { Book, BookRequest, PostNewResponse } from './core'
-import { creator } from './core'
+import { Book, BookAxios, BookRequest, PostNewResponse } from './core'
 
 @Entry
 @Component
@@ -68,15 +67,22 @@ struct BookShelf_Add {
             if (!(A && B && C)){
               promptAction.openToast({message: '有字段为空', duration: 1000})
             }
-            // 2 发起请求
-            BookRequest.postNewBooke({
+            let book: Book = {
               id: -1,
               bookname: this.bookname,
               author: this.author,
               publisher: this.publisher
-            }).then(()=>{
+            }
+            // 2 发起请求
+            // BookRequest.postNewBooke(book).then(()=>{
+            //   promptAction.openToast({message: `添加成功：${this.bookname}`, duration: 1000})
+            //   router.back()
+            // })
+            BookAxios.postBook(book).then(()=>{
               promptAction.openToast({message: `添加成功：${this.bookname}`, duration: 1000})
               router.back()
+            }).catch((e: Error)=>{
+              console.log(`postBook err: ${e}`)
             })
           })
 

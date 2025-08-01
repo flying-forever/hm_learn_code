@@ -41,6 +41,7 @@ struct BKIndex {
         }.backgroundColor(Color.Transparent)
         .margin({left: 20})
         .bindContentCover(this.isShow, this.modelBuild())
+        // .bindSheet(this.isShow, )
         .onClick(()=>{
           this.isShow = true
         })

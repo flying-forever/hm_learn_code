@@ -1,0 +1,12 @@
+{
+  "routerMap": [
+    {
+      "name": "nav_hsp_1",
+      "pageSourceFile": "src/main/ets/pages/Navd_hsp.ets",
+      "buildFunction": "navd_in_hsp",
+      "data": {
+        "description" : "this is PageOne"
+      }
+    }
+  ]
+}

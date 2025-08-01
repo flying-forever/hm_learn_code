@@ -1,6 +1,5 @@
 import { promptAction, router } from '@kit.ArkUI'
-import { Book, BookRequest } from './core'
-import { creator } from './core'
+import { Book, BookAxios, BookRequest } from './core'
 
 interface RouterP {
   id: number
@@ -16,11 +15,22 @@ struct BookShelf_Edit {
 
   aboutToAppear(): void {
     let id: number = (router.getParams() as RouterP).id
-    BookRequest.getBook(id).then((value: Book | null)=>{
+    // BookRequest.getBook(id).then((value: Book | null)=>{
+    //   this.bookname = value?.bookname ?? ''
+    //   this.author = value?.author ?? ''
+    //   this.publisher = value?.publisher ?? ''
+    //   this.bid = value?.id ?? -1
+    // }).catch((err: Error)=>{
+    //   console.log(`${err}`)
+    // })
+
+    BookAxios.getBook(id).then((value: Book | null)=>{
       this.bookname = value?.bookname ?? ''
       this.author = value?.author ?? ''
       this.publisher = value?.publisher ?? ''
       this.bid = value?.id ?? -1
+    }).catch((err: Error)=>{
+      console.log(`${err}`)
     })
   }
 
@@ -75,7 +85,17 @@ struct BookShelf_Edit {
           .borderRadius(10)
           .onClick(() => {
 
-            BookRequest.putBook(this.bid, {
+            // BookRequest.putBook(this.bid, {
+            //   bookname: this.bookname,
+            //   author: this.author,
+            //   publisher: this.publisher,
+            //   id: this.bid
+            // }).then(()=>{
+            //   promptAction.openToast({message: `修改成功：${this.bookname}`})
+            //   router.back()
+            // })
+
+            BookAxios.putBook(this.bid, {
               bookname: this.bookname,
               author: this.author,
               publisher: this.publisher,
@@ -84,6 +104,7 @@ struct BookShelf_Edit {
               promptAction.openToast({message: `修改成功：${this.bookname}`})
               router.back()
             })
+
           })
 
       }

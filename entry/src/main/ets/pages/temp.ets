@@ -1,4 +1,9 @@
 
+
+@Extend(Text) function fextend(x:number){
+  .width(100)
+}
+
 let xxxxx: undefined = undefined
 console.log(`${xxxxx}`)
 

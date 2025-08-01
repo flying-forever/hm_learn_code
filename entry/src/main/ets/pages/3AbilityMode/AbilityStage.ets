@@ -6,11 +6,17 @@ export class MyAbilityStage extends AbilityStage {
     if(want.abilityName == 'EntryAbility'){
       // console.log('AbilityStage: ', JSON.stringify(want.parameters))
       let x = want.parameters?.key
-      console.log(`launch:${x}`)
-      return `${want.abilityName}${x}`
+      // todo 以便非指定实例模式时，运行正常
+      if (x != undefined){
+        console.log(`launch:${x}`)
+        return `${want.abilityName}${x}`
+      }
     }
     // todo 对其他ability使用单实例模式
-    return want.abilityName ?? 'WhatAbility'
+    // return want.abilityName ?? 'WhatAbility'
+
+    // todo 多实例
+    return `${want.abilityName}${Math.random().toString()}`
   }
 }
 

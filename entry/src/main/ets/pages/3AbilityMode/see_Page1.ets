@@ -1,4 +1,4 @@
-import { router } from '@kit.ArkUI';
+ import { router } from '@kit.ArkUI';
 import { common, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 

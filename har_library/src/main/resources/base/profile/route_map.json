@@ -1,0 +1,12 @@
+{
+  "routerMap": [
+    {
+      "name": " ",
+      "pageSourceFile": "src/main/ets/components/Navd_har_demo.ets",
+      "buildFunction": "navd_in_har",
+      "data": {
+        "description" : "this is PageOne"
+      }
+    }
+  ]
+}

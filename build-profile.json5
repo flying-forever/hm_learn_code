@@ -37,6 +37,22 @@
           ]
         }
       ]
+    },
+    {
+      "name": "har_library",
+      "srcPath": "./har_library",
+    },
+    {
+      "name": "hsp_library",
+      "srcPath": "./hsp_library",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
     }
   ]
 }
