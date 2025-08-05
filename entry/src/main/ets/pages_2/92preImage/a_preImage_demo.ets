@@ -13,7 +13,7 @@ struct Ademo_preImage {
   }
 
   async go(){
-    PreImageOP.downImage()
+    await PreImageOP.downImage()
     let have: boolean = await PreImageOP.checkImage(ImageName)
     if(have) {
       let img: PixelMap = await PreImageOP.loadImage()

@@ -6,10 +6,10 @@
   "author": "",
   "license": "",
   "dependencies": {
-//    "har_library": "file:../har_library",
+    "har_library": "file:../har_library",
   },
   "dynamicDependencies": {
-//    'hsp_library': "file:../hsp_library"
+    'hsp_library': "file:../hsp_library"
   }
 }
 

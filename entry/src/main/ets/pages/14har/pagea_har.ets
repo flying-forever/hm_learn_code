@@ -1,6 +1,6 @@
 import { router } from '@kit.ArkUI';
 // import { RouteControl } from 'hsp_library'
-import { RouteControl } from 'har_library';
+import lazy { RouteControl } from 'har_library';
 // import {} from 'har_library'
 
 // import("har_library/src/main/ets/components/MainPage")

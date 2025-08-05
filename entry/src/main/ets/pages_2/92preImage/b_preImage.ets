@@ -18,7 +18,7 @@ export struct B_preImage {
       Image(this.img2).height(100)
       Text('img file')
       // todo 正常显示，直接给Image传入文件
-      Image(`file://${getContext().cacheDir}/${ImageName}.png`).width(100)
+      Image(`file://${getContext().cacheDir}/${ImageName}.${ImageFormat}`).width(100)
     }
   }
 }

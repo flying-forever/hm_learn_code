@@ -1,6 +1,6 @@
 
 
-import { MyHRouter } from 'hsp_library/src/main/ets/HRouter/HRouter'
+import lazy { MyHRouter } from 'hsp_library/src/main/ets/HRouter/HRouter'
 import { router } from '@kit.ArkUI';
 
 @Entry
