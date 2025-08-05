@@ -5,7 +5,7 @@ import { HMRouterMgr } from '@hadss/hmrouter';
 
 const DOMAIN = 0x0000;
 
-const temp: string = '/pages_2/98global_router/trouble/Map_set'
+const temp: string = '/pages_2/92preImage/a_preImage_demo'
 
 // todo 此文件的顶层代码，在拉起UIAbility时并不会被重复执行，
 console.log('do: EntryAbility file')

@@ -1,12 +1,26 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\ThinkPad\\.ohos\\config\\default_new_wHaNA_T5BmAqZJhKS18a7AO7nGp3eLEGIVINAxnuXGA=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B4071BF7AD60F3AF67B9A0CADC90D29FB3851042DDAF7543F91F58000BCE32540DC89AF380E12B1",
+          "profile": "C:\\Users\\ThinkPad\\.ohos\\config\\default_new_wHaNA_T5BmAqZJhKS18a7AO7nGp3eLEGIVINAxnuXGA=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\ThinkPad\\.ohos\\config\\default_new_wHaNA_T5BmAqZJhKS18a7AO7nGp3eLEGIVINAxnuXGA=.p12",
+          "storePassword": "0000001B1F32305E5D3BA7A68977CC8E668E7FFFB378BCA97D63DED2C8FC695F690C4AE25071194AC26FEE"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
         "signingConfig": "default",
         "targetSdkVersion": "5.1.1(19)",
-        "compatibleSdkVersion": "5.1.1(19)",
+        "compatibleSdkVersion": "5.0.4(16)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {
@@ -46,12 +60,12 @@
       "name": "hsp_library",
       "srcPath": "./hsp_library",
       "targets": [
-        {
-          "name": "default",
-          "applyToProducts": [
-            "default"
-          ]
-        }
+//        {
+//          "name": "default",
+//          "applyToProducts": [
+//            "default"
+//          ]
+//        }
       ]
     }
   ]

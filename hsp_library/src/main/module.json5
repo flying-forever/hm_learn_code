@@ -6,9 +6,10 @@
     "routerMap": "$profile:route_map",
     "deviceTypes": [
       "phone",
-      "2in1"
+      "2in1",
+      "tablet"
     ],
-    "deliveryWithInstall": true,
+    "deliveryWithInstall": false,
     "pages": "$profile:main_pages"
   }
 }

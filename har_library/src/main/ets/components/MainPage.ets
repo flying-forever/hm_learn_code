@@ -1,3 +1,7 @@
+/*
+* todo har包的首页
+ */
+
 import { router } from "@kit.ArkUI";
 import { RouteControl } from '../RouteControl'
 
@@ -15,7 +19,7 @@ export struct MainPage {
       Text('to har2').onClick(()=>{
         RouteControl.pushHar2()
       })
-      Text('to page of entry hap').onClick(()=>{
+      Text('to page of Entry').onClick(()=>{
         router.push({ url: '/pages/14har/pageb_har'.slice(1) })
       })
     }.height('100%')

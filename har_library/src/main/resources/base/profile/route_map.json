@@ -1,7 +1,7 @@
 {
   "routerMap": [
     {
-      "name": " ",
+      "name": "nav_har_1",
       "pageSourceFile": "src/main/ets/components/Navd_har_demo.ets",
       "buildFunction": "navd_in_har",
       "data": {

@@ -25,6 +25,9 @@ struct Nav2 {
               text: '我一定会回来的！'
             } as IP, true)
           })
+          Button('go nav1').onClick(()=>{
+            this.ns?.pushPath({name: 'nav1'})
+          })
         }
       }
 

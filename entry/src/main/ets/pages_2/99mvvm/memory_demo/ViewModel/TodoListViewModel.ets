@@ -12,11 +12,14 @@ export default class TodoListViewModel {
   @Track things: ThingsViewModelArray = new ThingsViewModelArray();
 
   async loadTasks(context: common.UIAbilityContext) {
+    // 先从Model拿到数据
     let todoList = new TodoListModel([]);
     await todoList.loadTasks(context);
-    for(let things of todoList.things) {
+
+    // 然后把Model数据转换成ViewModel
+    for(let thing of todoList.things) {
       let thingsViewModel = new ThingsViewModel();
-      thingsViewModel.updateTask(things);
+      thingsViewModel.updateTask(thing);
       this.things.push(thingsViewModel);
     }
   }

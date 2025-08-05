@@ -1,7 +1,7 @@
 // todo 连续调用异步：先执行每层不含await的同步代码块
 
 function do_something(text?: string){
-  for(let j=0; j<2; j++){
+  for(let j=0; j<1; j++){
     for(let i=0; i<12345678; i++){
       i = i
     }
@@ -28,7 +28,7 @@ async function ff2(){
   console.log(`ff2 end...`)
 }
 
-ff2()
+// ff2()
 
 // ————————————————————————————————————————————————————————————
 
@@ -59,7 +59,7 @@ async function g3(x: number) {
   console.log('morning', x)
 }
 
-// g1()
+g1()
 
 
 

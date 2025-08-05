@@ -1,6 +1,9 @@
-@Entry
+import { router } from "@kit.ArkUI";
+import { JSON } from "@kit.ArkTS";
+
+@Entry({routeName: 'hspIndex'})
 @Component
-struct Index {
+export struct Index {
   @State message: string = 'Hello World';
 
   build() {
@@ -12,6 +15,11 @@ struct Index {
           .onClick(() => {
             this.message = 'Welcome';
           })
+        Text('内部跳').onClick(()=>{
+          router.pushUrl({url: '/pages/Index_hsp'.slice(1)}, (err)=>{
+            console.log(`${JSON.stringify(err)}`)
+          })
+        })
       }
       .width('100%')
     }

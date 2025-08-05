@@ -60,6 +60,16 @@
     "pages_2/98global_router/route_demo",
     "pages_2/98global_router/route_a",
     "pages_2/98global_router/Nav_har_demo",
-    "pages_2/98global_router/trouble/Map_set"
+    "pages_2/98global_router/trouble/Map_set",
+    "pages_2/97hm_router/hmrouter_demo",
+    "pages_2/96modifier/modifier_demo",
+    "pages_2/95wrapper/wrapper_demo",
+    "pages_2/temp2",
+    "pages_2/99mvvm/one/v/index_one",
+    "pages_2/99mvvm/memory_v2/v/demo_memory_v2",
+    "pages_2/94import/dynamic_import_page",
+    "pages_2/93lazyForEach/a_lazyForEach_demo",
+    "pages_2/92preImage/a_preImage_demo",
+    "pages_2/92preImage/b_preImage"
   ]
 }

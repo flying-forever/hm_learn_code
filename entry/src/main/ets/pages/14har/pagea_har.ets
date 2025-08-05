@@ -1,8 +1,10 @@
 import { router } from '@kit.ArkUI';
+// import { RouteControl } from 'hsp_library'
 import { RouteControl } from 'har_library';
+// import {} from 'har_library'
 
-import("har_library/src/main/ets/components/MainPage")
-import("har_library/src/main/ets/RouteControl")
+// import("har_library/src/main/ets/components/MainPage")
+// import("har_library/src/main/ets/RouteControl")
 
 @Entry
 @Component
@@ -17,7 +19,7 @@ struct Pagea_har {
       Text('control to har2').onClick(()=>{
         RouteControl.pushHar2()
       })
-      Text('control to hab page 2').onClick(()=>{
+      Text('control to hap page 2').onClick(()=>{
         router.push({ url: '/pages/14har/pageb_har'.slice(1) })
       })
     }

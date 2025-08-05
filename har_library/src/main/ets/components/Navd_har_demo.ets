@@ -19,6 +19,7 @@ struct Navd_har_demo {
   }
 }
 
-@Builder function navd_in_har(){
+@Builder
+function navd_in_har(){
   Navd_har_demo()
 }
