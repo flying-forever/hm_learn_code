@@ -50,6 +50,7 @@
     "pages/11async_await/async0",
     "pages/11async_await/async1",
     "pages/12emit/emit_0",
+    "pages/12emit/zyh_problem",
     "pages/13tan_chuang/tan_chuang_demo",
     "pages/13tan_chuang/global_tc_demo",
     "pages/t0_8_interface_class",
@@ -70,6 +71,14 @@
     "pages_2/94import/dynamic_import_page",
     "pages_2/93lazyForEach/a_lazyForEach_demo",
     "pages_2/92preImage/a_preImage_demo",
-    "pages_2/92preImage/b_preImage"
+    "pages_2/92preImage/b_preImage",
+    "pages_2/92preImage/imageknife_pre",
+    "pages_2/91memory/a_demo_91memory",
+    "pages_2/90RedNote/redNote_demo",
+    "pages_2/89taskpool/huan_xing",
+    "pages_2/88Aspect/a_aspect",
+    "pages_2/89taskpool/lsx_problem",
+    "pages_2/89taskpool/lsx_problem_2",
+    "pages_2/87Worker/downImage_worker"
   ]
 }

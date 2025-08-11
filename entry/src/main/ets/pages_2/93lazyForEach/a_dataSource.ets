@@ -6,6 +6,7 @@ export class PeopleSource extends myBasicSource<People> {
   }
   pushData(data: People){
     this.list.push(data)
+    this.notifyAdd(this.totalCount() - 1)
   }
   pushSuperData(data: People){
     super.list.push(data)
@@ -15,7 +16,7 @@ export class PeopleSource extends myBasicSource<People> {
 @ObservedV2
 export class People {
   @Trace name: string
-  age: number
+  @Trace age: number
   dog: Dog
   constructor(name: string, age: number, dogName: string, dogAge: number) {
     this.name = name
@@ -24,9 +25,10 @@ export class People {
   }
 }
 
+@ObservedV2
 export class Dog {
-  name: string
-  age: number
+  @Trace name: string
+  @Trace age: number
   constructor(name: string, age: number) {
     this.name = name
     this.age = age

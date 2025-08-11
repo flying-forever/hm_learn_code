@@ -1,6 +1,13 @@
 {
   "apiType": "stageMode",
   "buildOption": {
+    "sourceOption": {
+      "workers": [
+        './src/main/ets/workers/worker_1.ets',
+        './src/main/ets/workers/worker_2.ets',
+        './src/main/ets/workers/worker_3.ets'
+      ]
+    }
   },
   "buildOptionSet": [
     {

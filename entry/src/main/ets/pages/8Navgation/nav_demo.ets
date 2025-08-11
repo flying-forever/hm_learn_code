@@ -17,6 +17,12 @@ export interface IP {
             console.log(`Nav导航页收到参数：${JSON.stringify(r.result)}`)
           },false);
         })
+        Button('不同URL跳相同页面').onClick(()=>{
+          // this.ns.pushPath({name: 'nav1', param: 'hello'}, true)
+          this.ns.pushPathByName("nav1_copy", null, (r: PopInfo)=>{
+            console.log(`Nav导航页收到参数：${JSON.stringify(r.result)}`)
+          },false);
+        })
       }
     }
   }

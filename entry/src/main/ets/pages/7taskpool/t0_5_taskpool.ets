@@ -37,6 +37,7 @@ struct t04_Object_object {
     // let producer: taskpool.Task = new taskpool.Task(produce)
     for (let i = 0; i < 10; i++) {
       let producer: taskpool.Task = new taskpool.Task(produce)
+
       taskpool.execute(producer).then((v: Object) => {
         consume(v as number)
       }, (reason: Error) => {

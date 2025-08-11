@@ -3,6 +3,7 @@ import { HMRouter, HMRouterMgr } from '@hadss/hmrouter';
 @HMRouter({pageUrl: 'hm_a', interceptors: ['itc1'], lifecycle: 'lc1'})
 @Component
 export struct hm_a {
+
   aboutToAppear(): void {
     console.log(`hm_a aboutToAppear`)
   }
@@ -16,3 +17,4 @@ export struct hm_a {
     }
   }
 }
+0

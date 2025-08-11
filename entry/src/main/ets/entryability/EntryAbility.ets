@@ -2,10 +2,12 @@ import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.Ab
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { HMRouterMgr } from '@hadss/hmrouter';
+import { ImageKnife } from '@ohos/imageknife';
 
 const DOMAIN = 0x0000;
 
-const temp: string = '/pages_2/92preImage/a_preImage_demo'
+const temp: string = '/pages_2/87Worker/downImage_worker'
+
 
 // todo 此文件的顶层代码，在拉起UIAbility时并不会被重复执行，
 console.log('do: EntryAbility file')
@@ -13,7 +15,10 @@ let ls: LocalStorage = new LocalStorage()
 ls.setOrCreate('key', 'Key')
 
 export default class EntryAbility extends UIAbility {
-  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+  async onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): Promise<void> {
+
+    await ImageKnife.getInstance().initFileCache(getContext(), 256, 256 * 1024 * 1024)
+
     HMRouterMgr.openLog("INFO")
     HMRouterMgr.init({
       context: this.context

@@ -9,6 +9,14 @@
       }
     },
     {
+      "name": "nav1_copy",
+      "pageSourceFile": "src/main/ets/pages/8Navgation/nav1.ets",
+      "buildFunction": "nav1Builder",
+      "data": {
+        "description" : "this is PageOne"
+      }
+    },
+    {
       "name": "nav2",
       "pageSourceFile": "src/main/ets/pages/8Navgation/2navd.ets",
       "buildFunction": "nav2Builder",
