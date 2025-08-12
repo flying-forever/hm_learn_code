@@ -79,6 +79,10 @@
     "pages_2/88Aspect/a_aspect",
     "pages_2/89taskpool/lsx_problem",
     "pages_2/89taskpool/lsx_problem_2",
-    "pages_2/87Worker/downImage_worker"
+    "pages_2/87Worker/downImage_worker",
+    "pages_2/87Worker/downVideo_demo",
+    "pages_2/87Worker/lsx_video",
+    "pages_2/86preferences/a_preferences_demo",
+    "pages_2/85sql/a_sql_demo"
   ]
 }

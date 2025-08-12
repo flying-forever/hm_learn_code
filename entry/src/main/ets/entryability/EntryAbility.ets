@@ -6,7 +6,7 @@ import { ImageKnife } from '@ohos/imageknife';
 
 const DOMAIN = 0x0000;
 
-const temp: string = '/pages_2/87Worker/downImage_worker'
+const temp: string = '/pages_2/85sql/a_sql_demo'
 
 
 // todo 此文件的顶层代码，在拉起UIAbility时并不会被重复执行，

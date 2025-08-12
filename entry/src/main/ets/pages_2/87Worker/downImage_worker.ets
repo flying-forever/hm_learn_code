@@ -78,7 +78,7 @@ struct DownImage_worker {
     // 1 启动线程
     let w = new worker.ThreadWorker(worker_path)
     let w_2 = new worker.ThreadWorker(worker_path)
-    let onf = (img_s_target: string[]) => {
+    let onf = (img_s_target: string[]) => {  // 函数工厂
       return (e: MessageEvents) => {
         let url: string = e.data
         this.img_s.push(url)
